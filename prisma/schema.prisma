@@ -1,0 +1,32 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  password     String
+  role         String   // "TEACHER" or "STUDENT"
+  refreshToken String?  @db.VarChar(500)
+  createdAt    DateTime @default(now())
+}
+
+model Student {
+  id   Int    @id @default(autoincrement())
+  name String
+  age  Int
+  city String
+}
+
+model Teacher {
+  id   Int    @id @default(autoincrement())
+  name String
+  age  Int
+  city String
+}
